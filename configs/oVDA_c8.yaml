@@ -10,8 +10,6 @@ net:
   use_clstoken: false
   cache_size: 8
   pe: ape
-  cross_att: true
-  freeze_backbone: true
   use_xformers: False
 
 pretrained_path: './checkpoints/oVDA_c8.pth'
