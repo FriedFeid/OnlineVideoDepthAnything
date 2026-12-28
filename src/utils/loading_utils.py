@@ -6,6 +6,7 @@ import os
 from natsort import natsorted
 import imageio.v3 as iio
 import tifffile
+import matplotlib
 import matplotlib.cm as cm
 
 from src.models.utils.preprocessing import VideoPreprocessor
@@ -42,7 +43,7 @@ def colorize_pred(pred):
 
     vmin = float(pred.min())
     vmax = float(pred.max())
-    cmap = cm.get_cmap("Spectral")
+    cmap = matplotlib.colormaps["Spectral"]
 
     frames = []
     for frame in pred:
@@ -135,7 +136,7 @@ def save_video_mp4(video: np.ndarray, path: str, fps=20):
         (w, h)
     )
 
-    colormap = cm.get_cmap('Spectral')
+    colormap = matplotlib.colormaps['Spectral']
 
     for frame in video:
         # Normalize globally
